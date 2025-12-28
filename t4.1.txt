@@ -1,0 +1,8 @@
+USE pandemic;
+
+SELECT 
+    Year,
+    STR_TO_DATE(CONCAT(Year, '-01-01'), '%Y-%m-%d') AS jan_1st_date,
+    CURDATE() AS today_date,
+    TIMESTAMPDIFF(YEAR, STR_TO_DATE(CONCAT(Year, '-01-01'), '%Y-%m-%d'), CURDATE()) AS diff_years
+FROM infectious_cases;

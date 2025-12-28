@@ -1,0 +1,20 @@
+USE pandemic;
+
+CREATE TABLE IF NOT EXISTS countries (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    entity VARCHAR(255),
+    code VARCHAR(10)
+);
+
+INSERT INTO countries (entity, code)
+SELECT DISTINCT Entity, Code FROM infectious_cases;
+
+ALTER TABLE infectious_cases ADD COLUMN country_id INT;
+
+UPDATE infectious_cases ic
+JOIN countries c ON ic.Entity = c.entity AND (ic.Code = c.code OR (ic.Code IS NULL AND c.code IS NULL))
+SET ic.country_id = c.id;
+
+ALTER TABLE infectious_cases DROP COLUMN Entity, DROP COLUMN Code;
+
+SELECT COUNT(*) FROM infectious_cases;

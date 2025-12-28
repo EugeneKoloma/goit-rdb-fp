@@ -1,0 +1,19 @@
+USE pandemic;
+
+DROP FUNCTION IF EXISTS calculate_year_diff;
+
+DELIMITER //
+
+CREATE FUNCTION calculate_year_diff(year_val INT) 
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE diff INT;
+    SET diff = TIMESTAMPDIFF(YEAR, STR_TO_DATE(CONCAT(year_val, '-01-01'), '%Y-%m-%d'), CURDATE());
+    RETURN diff;
+END //
+
+DELIMITER ;
+
+SELECT Year, calculate_year_diff(Year) AS years_passed
+FROM infectious_cases;
